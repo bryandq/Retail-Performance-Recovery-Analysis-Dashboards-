@@ -64,12 +64,15 @@ Prioritize categories: recover home appliances and audio, protect computers, kee
 
 Three Mode Analytics pages, built so a business reader can move from the headline to the cause:
 
-Executive Overview: KPIs (revenue, gross profit, margin, AOV, orders, customers) with a year filter, the exact decline point from 2019 to 2020, and new vs. returning customer trends.
-Market Analysis: revenue shift, customer loss and order decline by market, plus store segment and customer acquisition across countries.
-Category Performance: product revenue shift, revenue growth by category, and customer loss by product.
+- Executive Overview: KPIs (revenue, gross profit, margin, AOV, orders, customers) with a year filter, the exact decline point from 2019 to 2020, and new vs. returning customer trends.
+
+- Market Analysis: revenue shift, customer loss and order decline by market, plus store segment and customer acquisition across countries.
+
+- Category Performance: product revenue shift, revenue growth by category, and customer loss by product.
 
 # 6. Limitations
 The May 2020 timing aligns with the spread of Covid-19, but the analysis shows correlation, not proven causation.
+
 Store formats (Flagship, Mall Center, Standard, Compact) are my own classification, not a field from the source data.
 
 # 7. Key Learnings
@@ -78,4 +81,5 @@ My first conclusion, that fewer orders caused the revenue drop, was correct but 
 
 Links
 Dashboard: [https://datastudio.google.com/reporting/4be4d1fc-4ec0-49d9-bde3-86e9aa0e7cfc]
+
 Author: Doan Quoc Huy 
