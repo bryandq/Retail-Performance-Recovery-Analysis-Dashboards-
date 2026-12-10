@@ -1,0 +1,73 @@
+-- Revenue bridge cho TẤT CẢ các cặp năm liền kề (2016->2017, 2017->2018, 2018->2019, ...)
+-- Không hard-code năm. Dashboard chọn năm bằng control/filter trên cột base_year
+-- (hoặc cột comparison) -> chỉ hiện đúng 4 dòng của cặp năm đó.
+
+WITH yearly_metrics AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        CAST(SUM(s.quantity * p.unit_price_usd) AS DECIMAL(18, 2)) AS total_revenue,
+        COUNT(DISTINCT s.order_number) AS total_orders
+    FROM retails.sales AS s
+    JOIN retails.products AS p
+        ON s.product_key = p.product_key
+    WHERE s.order_date IS NOT NULL
+    GROUP BY YEAR(s.order_date)
+),
+paired AS (
+    SELECT
+        order_year                                          AS next_year,
+        LAG(order_year)    OVER (ORDER BY order_year)       AS base_year,
+        total_revenue                                       AS rev_next,
+        LAG(total_revenue) OVER (ORDER BY order_year)       AS rev_base,
+        total_orders                                        AS ord_next,
+        LAG(total_orders)  OVER (ORDER BY order_year)       AS ord_base
+    FROM yearly_metrics
+),
+calc AS (
+    SELECT
+        base_year,
+        next_year,
+        rev_base,
+        rev_next,
+        ord_base,
+        ord_next,
+        CAST(rev_base / NULLIF(ord_base, 0) AS DECIMAL(18, 6)) AS aov_base,
+        CAST(rev_next / NULLIF(ord_next, 0) AS DECIMAL(18, 6)) AS aov_next
+    FROM paired
+    WHERE base_year = next_year - 1      -- chỉ lấy 2 năm liền kề, bỏ qua năm bị thiếu dữ liệu
+),
+drivers AS (
+    SELECT
+        base_year,
+        next_year,
+        rev_base,
+        CAST((aov_next - aov_base) * ord_next AS DECIMAL(18, 2)) AS aov_effect,
+        CAST((ord_next - ord_base) * aov_base AS DECIMAL(18, 2)) AS order_effect,
+        rev_next
+    FROM calc
+)
+SELECT base_year, next_year,
+       CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)) AS comparison,
+       1 AS step_order,
+       CAST(base_year AS VARCHAR(4)) + ' Revenue' AS driver_name,
+       rev_base AS amount,
+       'Total' AS impact_type
+FROM drivers
+UNION ALL
+SELECT base_year, next_year,
+       CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)),
+       2, 'AOV Effect', aov_effect,
+       CASE WHEN aov_effect >= 0 THEN 'Increase' ELSE 'Decrease' END
+FROM drivers
+UNION ALL
+SELECT base_year, next_year,
+       CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)),
+       3, 'Order Effect', order_effect,
+       CASE WHEN order_effect >= 0 THEN 'Increase' ELSE 'Decrease' END
+FROM drivers
+UNION ALL
+SELECT base_year, next_year,
+       CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)),
+       4, CAST(next_year AS VARCHAR(4)) + ' Revenue', rev_next, 'Total'
+FROM drivers
+ORDER BY base_year, step_order;

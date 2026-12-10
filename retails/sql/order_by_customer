@@ -1,0 +1,34 @@
+WITH customer_orders_by_year AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        s.customer_key,
+        COUNT(DISTINCT s.order_number) AS order_count
+    FROM retails.sales AS s
+    WHERE s.order_date IS NOT NULL
+      AND s.customer_key IS NOT NULL
+    GROUP BY
+        YEAR(s.order_date),
+        s.customer_key
+),
+customer_segments AS (
+    SELECT
+        order_year,
+        customer_key,
+        order_count,
+        CASE
+            WHEN order_count = 1 THEN 'New Customer'
+            WHEN order_count > 1 THEN 'Returning Customer'
+        END AS customer_type
+    FROM customer_orders_by_year
+)
+SELECT
+    order_year,
+    SUM(CASE WHEN customer_type = 'New Customer' THEN order_count ELSE 0 END) AS new_customer_orders,
+    SUM(CASE WHEN customer_type = 'Returning Customer' THEN order_count ELSE 0 END) AS returning_customer_orders,
+    SUM(order_count) AS total_orders
+FROM customer_segments
+WHERE customer_type IS NOT NULL
+GROUP BY
+    order_year
+ORDER BY
+    order_year;

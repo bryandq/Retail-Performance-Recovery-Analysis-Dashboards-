@@ -1,0 +1,41 @@
+WITH customer_orders_by_year AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        s.customer_key,
+        COUNT(DISTINCT s.order_number) AS order_count
+    FROM retails.sales AS s
+    WHERE s.order_date IS NOT NULL
+      AND s.customer_key IS NOT NULL
+    GROUP BY
+        YEAR(s.order_date),
+        s.customer_key
+),
+customer_segments AS (
+    SELECT
+        order_year,
+        customer_key,
+        order_count,
+        CASE
+            WHEN order_count = 1 THEN 'New Customer'
+            WHEN order_count > 1 THEN 'Returning Customer'
+        END AS customer_type
+    FROM customer_orders_by_year
+)
+SELECT
+    order_year,
+    customer_type,
+    COUNT(DISTINCT customer_key) AS total_customers,
+    SUM(order_count) AS total_orders,
+    CAST(
+        100.0 * COUNT(DISTINCT customer_key)
+        / NULLIF(SUM(COUNT(DISTINCT customer_key)) OVER (PARTITION BY order_year), 0)
+        AS DECIMAL(6, 2)
+    ) AS customer_share_pct
+FROM customer_segments
+WHERE customer_type IS NOT NULL
+GROUP BY
+    order_year,
+    customer_type
+ORDER BY
+    order_year,
+    customer_type;

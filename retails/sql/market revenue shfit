@@ -1,0 +1,79 @@
+-- Doanh thu theo quốc gia cho TẤT CẢ các cặp năm liền kề (base_year -> next_year)
+-- Không hard-code năm. Dashboard chọn năm bằng control/filter trên cột base_year
+-- (cùng tên cột với query waterfall để 1 drop-down điều khiển cả hai).
+
+WITH revenue_country AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        st.country AS country,
+        CAST(s.quantity * p.unit_price_usd AS DECIMAL(18, 2)) AS line_sales
+    FROM retails.products AS p
+    JOIN retails.sales AS s
+        ON s.product_key = p.product_key
+    JOIN retails.stores AS st
+        ON s.store_key = st.store_key
+    WHERE s.order_date IS NOT NULL
+      AND st.country IS NOT NULL
+      AND TRIM(st.country) <> ''
+      AND LOWER(TRIM(st.country)) <> 'online'
+),
+yearly_country AS (
+    SELECT
+        order_year,
+        country,
+        SUM(line_sales) AS revenue
+    FROM revenue_country
+    GROUP BY order_year, country
+),
+years AS (
+    SELECT DISTINCT order_year FROM yearly_country
+),
+year_pairs AS (                      -- chỉ lấy 2 năm liền kề đều có dữ liệu
+    SELECT
+        b.order_year AS base_year,
+        n.order_year AS next_year
+    FROM years AS b
+    JOIN years AS n
+        ON n.order_year = b.order_year + 1
+),
+countries AS (
+    SELECT DISTINCT country FROM yearly_country
+),
+pivoted AS (
+    SELECT
+        p.base_year,
+        p.next_year,
+        c.country,
+        ISNULL(yb.revenue, 0) AS rev_base,
+        ISNULL(yn.revenue, 0) AS rev_next
+    FROM year_pairs AS p
+    CROSS JOIN countries AS c
+    LEFT JOIN yearly_country AS yb
+        ON yb.order_year = p.base_year AND yb.country = c.country
+    LEFT JOIN yearly_country AS yn
+        ON yn.order_year = p.next_year AND yn.country = c.country
+    WHERE yb.country IS NOT NULL
+       OR yn.country IS NOT NULL     -- giữ quốc gia có doanh thu ở ít nhất 1 trong 2 năm
+)
+SELECT
+    base_year,
+    next_year,
+    CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)) AS comparison,
+    country,
+    rev_base,
+    rev_next,
+    CAST(
+        100.0 * rev_base / NULLIF(SUM(rev_base) OVER (PARTITION BY base_year, next_year), 0)
+        AS DECIMAL(6, 2)
+    ) AS share_pct_base,
+    CAST(
+        100.0 * rev_next / NULLIF(SUM(rev_next) OVER (PARTITION BY base_year, next_year), 0)
+        AS DECIMAL(6, 2)
+    ) AS share_pct_next,
+    CAST(rev_next - rev_base AS DECIMAL(18, 2)) AS diff_revenue,
+    CAST(
+        100.0 * (rev_next - rev_base) / NULLIF(rev_base, 0)
+        AS DECIMAL(6, 2)
+    ) AS growth_pct
+FROM pivoted
+ORDER BY base_year, rev_base DESC;

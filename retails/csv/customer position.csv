@@ -1,0 +1,13 @@
+order_year,customer_type,total_customers,total_orders,customer_share_pct
+2016,New Customer,2281,2281,89.07
+2016,Returning Customer,280,584,10.93
+2017,New Customer,2567,2567,88.30
+2017,Returning Customer,340,713,11.70
+2018,New Customer,3765,3765,79.01
+2018,Returning Customer,1000,2200,20.99
+2019,New Customer,4539,4539,69.86
+2019,Returning Customer,1958,4544,30.14
+2020,New Customer,3204,3204,82.83
+2020,Returning Customer,664,1431,17.17
+2021,New Customer,480,480,98.16
+2021,Returning Customer,9,18,1.84
