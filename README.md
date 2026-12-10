@@ -1,8 +1,8 @@
 # Retail-Performance-Recovery-Analysis-Dashboards
 
-TL;DR: An end-to-end diagnostic of why an electronics retailer's revenue fell 49.1% in a single year (2019 → 2020). SQL (T-SQL) is used to decompose revenue into Orders × AOV, segment new vs. returning customers, and compare markets, store formats and categories. Mode Analytics dashboards take a business reader from the headline decline to its root cause, and each finding is mapped to a recommendation.
+TLDR: An end-to-end diagnostic of why an electronics retailer's revenue fell 49.1% in a single year (2019 → 2020). SQL (T-SQL) is used to decompose revenue into Orders × AOV, segment new vs. returning customers, and compare markets, store formats and categories. Mode Analytics dashboards take a business reader from the headline decline to its root cause, and each finding is mapped to a recommendation.
 
-Tech stack: SQL (T-SQL) · Mode Analytics · Figma (portfolio cover visuals)
+Tech stack: SQL (T-SQL) · Looker Studio · Figma (portfolio cover visuals)
 
 # 1. Overview
 
