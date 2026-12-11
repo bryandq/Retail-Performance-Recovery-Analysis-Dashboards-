@@ -1,0 +1,105 @@
+base_year,next_year,comparison,country,store_segment,new_base,new_next,growth_pct_new,return_base,return_next,growth_pct_return
+2016,2017,2016 to 2017,Australia,Compact,12,15,25.00,0,0,NULL
+2016,2017,2016 to 2017,Australia,Flagship,83,83,0.00,3,6,100.00
+2016,2017,2016 to 2017,Canada,Flagship,69,78,13.04,1,1,0.00
+2016,2017,2016 to 2017,Canada,Mall Center,74,84,13.51,2,6,200.00
+2016,2017,2016 to 2017,Canada,Standard,59,63,6.78,3,0,-100.00
+2016,2017,2016 to 2017,France,Compact,58,57,-1.72,4,8,100.00
+2016,2017,2016 to 2017,Germany,Flagship,96,109,13.54,2,3,50.00
+2016,2017,2016 to 2017,Germany,Mall Center,56,67,19.64,2,4,100.00
+2016,2017,2016 to 2017,Germany,Standard,34,34,0.00,1,0,-100.00
+2016,2017,2016 to 2017,Italy,Flagship,42,41,-2.38,1,3,200.00
+2016,2017,2016 to 2017,Italy,Standard,78,65,-16.67,9,12,33.33
+2016,2017,2016 to 2017,Netherlands,Compact,23,13,-43.48,1,0,-100.00
+2016,2017,2016 to 2017,Netherlands,Mall Center,36,63,75.00,0,1,NULL
+2016,2017,2016 to 2017,Netherlands,Standard,19,17,-10.53,1,0,-100.00
+2016,2017,2016 to 2017,United Kingdom,Flagship,229,251,9.61,30,20,-33.33
+2016,2017,2016 to 2017,United Kingdom,Mall Center,114,108,-5.26,2,6,200.00
+2016,2017,2016 to 2017,United States,Compact,58,67,15.52,0,1,NULL
+2016,2017,2016 to 2017,United States,Flagship,493,559,13.39,21,37,76.19
+2016,2017,2016 to 2017,United States,Mall Center,246,290,17.89,8,7,-12.50
+2016,2017,2016 to 2017,United States,Standard,293,314,7.17,14,11,-21.43
+2017,2018,2017 to 2018,Australia,Compact,15,23,53.33,0,0,NULL
+2017,2018,2017 to 2018,Australia,Flagship,83,160,92.77,6,17,183.33
+2017,2018,2017 to 2018,Canada,Flagship,78,141,80.77,1,5,400.00
+2017,2018,2017 to 2018,Canada,Mall Center,84,127,51.19,6,7,16.67
+2017,2018,2017 to 2018,Canada,Standard,63,104,65.08,0,2,NULL
+2017,2018,2017 to 2018,France,Compact,57,99,73.68,8,5,-37.50
+2017,2018,2017 to 2018,Germany,Compact,0,34,NULL,0,0,NULL
+2017,2018,2017 to 2018,Germany,Flagship,109,177,62.39,3,15,400.00
+2017,2018,2017 to 2018,Germany,Mall Center,67,121,80.60,4,10,150.00
+2017,2018,2017 to 2018,Germany,Standard,34,62,82.35,0,4,NULL
+2017,2018,2017 to 2018,Italy,Flagship,41,84,104.88,3,8,166.67
+2017,2018,2017 to 2018,Italy,Standard,65,90,38.46,12,7,-41.67
+2017,2018,2017 to 2018,Netherlands,Compact,13,46,253.85,0,1,NULL
+2017,2018,2017 to 2018,Netherlands,Mall Center,63,75,19.05,1,8,700.00
+2017,2018,2017 to 2018,Netherlands,Standard,17,44,158.82,0,4,NULL
+2017,2018,2017 to 2018,United Kingdom,Flagship,251,357,42.23,20,45,125.00
+2017,2018,2017 to 2018,United Kingdom,Mall Center,108,180,66.67,6,15,150.00
+2017,2018,2017 to 2018,United States,Compact,67,113,68.66,1,3,200.00
+2017,2018,2017 to 2018,United States,Flagship,559,937,67.62,37,114,208.11
+2017,2018,2017 to 2018,United States,Mall Center,290,435,50.00,7,30,328.57
+2017,2018,2017 to 2018,United States,Standard,314,588,87.26,11,48,336.36
+2018,2019,2018 to 2019,Australia,Compact,23,34,47.83,0,1,NULL
+2018,2019,2018 to 2019,Australia,Flagship,160,223,39.38,17,26,52.94
+2018,2019,2018 to 2019,Canada,Flagship,141,163,15.60,5,12,140.00
+2018,2019,2018 to 2019,Canada,Mall Center,127,191,50.39,7,19,171.43
+2018,2019,2018 to 2019,Canada,Standard,104,161,54.81,2,5,150.00
+2018,2019,2018 to 2019,France,Compact,99,136,37.37,5,24,380.00
+2018,2019,2018 to 2019,Germany,Compact,34,134,294.12,0,10,NULL
+2018,2019,2018 to 2019,Germany,Flagship,177,245,38.42,15,40,166.67
+2018,2019,2018 to 2019,Germany,Mall Center,121,118,-2.48,10,9,-10.00
+2018,2019,2018 to 2019,Germany,Standard,62,70,12.90,4,7,75.00
+2018,2019,2018 to 2019,Italy,Flagship,84,103,22.62,8,19,137.50
+2018,2019,2018 to 2019,Italy,Standard,90,115,27.78,7,14,100.00
+2018,2019,2018 to 2019,Netherlands,Compact,46,51,10.87,1,6,500.00
+2018,2019,2018 to 2019,Netherlands,Mall Center,75,120,60.00,8,10,25.00
+2018,2019,2018 to 2019,Netherlands,Standard,44,47,6.82,4,3,-25.00
+2018,2019,2018 to 2019,United Kingdom,Flagship,357,383,7.28,45,80,77.78
+2018,2019,2018 to 2019,United Kingdom,Mall Center,180,240,33.33,15,30,100.00
+2018,2019,2018 to 2019,United States,Compact,113,176,55.75,3,6,100.00
+2018,2019,2018 to 2019,United States,Flagship,937,1295,38.21,114,256,124.56
+2018,2019,2018 to 2019,United States,Mall Center,435,636,46.21,30,69,130.00
+2018,2019,2018 to 2019,United States,Standard,588,840,42.86,48,108,125.00
+2019,2020,2019 to 2020,Australia,Compact,34,26,-23.53,1,0,-100.00
+2019,2020,2019 to 2020,Australia,Flagship,223,102,-54.26,26,6,-76.92
+2019,2020,2019 to 2020,Canada,Flagship,163,79,-51.53,12,2,-83.33
+2019,2020,2019 to 2020,Canada,Mall Center,191,92,-51.83,19,2,-89.47
+2019,2020,2019 to 2020,Canada,Standard,161,101,-37.27,5,6,20.00
+2019,2020,2019 to 2020,France,Compact,136,100,-26.47,24,10,-58.33
+2019,2020,2019 to 2020,Germany,Compact,134,63,-52.99,10,5,-50.00
+2019,2020,2019 to 2020,Germany,Flagship,245,128,-47.76,40,8,-80.00
+2019,2020,2019 to 2020,Germany,Mall Center,118,42,-64.41,9,0,-100.00
+2019,2020,2019 to 2020,Germany,Standard,70,33,-52.86,7,0,-100.00
+2019,2020,2019 to 2020,Italy,Flagship,103,45,-56.31,19,5,-73.68
+2019,2020,2019 to 2020,Italy,Standard,115,51,-55.65,14,2,-85.71
+2019,2020,2019 to 2020,Netherlands,Compact,51,39,-23.53,6,2,-66.67
+2019,2020,2019 to 2020,Netherlands,Mall Center,120,62,-48.33,10,2,-80.00
+2019,2020,2019 to 2020,Netherlands,Standard,47,27,-42.55,3,1,-66.67
+2019,2020,2019 to 2020,United Kingdom,Flagship,383,221,-42.30,80,25,-68.75
+2019,2020,2019 to 2020,United Kingdom,Mall Center,240,124,-48.33,30,3,-90.00
+2019,2020,2019 to 2020,United States,Compact,176,96,-45.45,6,2,-66.67
+2019,2020,2019 to 2020,United States,Flagship,1295,747,-42.32,256,76,-70.31
+2019,2020,2019 to 2020,United States,Mall Center,636,373,-41.35,69,20,-71.01
+2019,2020,2019 to 2020,United States,Standard,840,567,-32.50,108,39,-63.89
+2020,2021,2020 to 2021,Australia,Compact,26,2,-92.31,0,0,NULL
+2020,2021,2020 to 2021,Australia,Flagship,102,14,-86.27,6,0,-100.00
+2020,2021,2020 to 2021,Canada,Flagship,79,11,-86.08,2,0,-100.00
+2020,2021,2020 to 2021,Canada,Mall Center,92,18,-80.43,2,0,-100.00
+2020,2021,2020 to 2021,Canada,Standard,101,4,-96.04,6,1,-83.33
+2020,2021,2020 to 2021,France,Compact,100,15,-85.00,10,0,-100.00
+2020,2021,2020 to 2021,Germany,Compact,63,6,-90.48,5,0,-100.00
+2020,2021,2020 to 2021,Germany,Flagship,128,9,-92.97,8,0,-100.00
+2020,2021,2020 to 2021,Germany,Mall Center,42,2,-95.24,0,0,NULL
+2020,2021,2020 to 2021,Germany,Standard,33,6,-81.82,0,0,NULL
+2020,2021,2020 to 2021,Italy,Flagship,45,1,-97.78,5,0,-100.00
+2020,2021,2020 to 2021,Italy,Standard,51,5,-90.20,2,0,-100.00
+2020,2021,2020 to 2021,Netherlands,Compact,39,4,-89.74,2,0,-100.00
+2020,2021,2020 to 2021,Netherlands,Mall Center,62,6,-90.32,2,0,-100.00
+2020,2021,2020 to 2021,Netherlands,Standard,27,3,-88.89,1,0,-100.00
+2020,2021,2020 to 2021,United Kingdom,Flagship,221,26,-88.24,25,0,-100.00
+2020,2021,2020 to 2021,United Kingdom,Mall Center,124,15,-87.90,3,0,-100.00
+2020,2021,2020 to 2021,United States,Compact,96,10,-89.58,2,0,-100.00
+2020,2021,2020 to 2021,United States,Flagship,747,87,-88.35,76,3,-96.05
+2020,2021,2020 to 2021,United States,Mall Center,373,43,-88.47,20,0,-100.00
+2020,2021,2020 to 2021,United States,Standard,567,63,-88.89,39,1,-97.44

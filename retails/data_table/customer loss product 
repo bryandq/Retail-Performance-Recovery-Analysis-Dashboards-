@@ -1,0 +1,106 @@
+
+WITH cust_orders AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        p.category,
+        s.customer_key,
+        COUNT(DISTINCT s.order_number) AS order_count
+    FROM retails.sales AS s
+    JOIN retails.products AS p
+        ON s.product_key = p.product_key
+    JOIN retails.stores AS st
+        ON s.store_key = st.store_key
+    WHERE s.order_date IS NOT NULL
+      AND s.customer_key IS NOT NULL
+      AND p.category IS NOT NULL
+      AND TRIM(p.category) <> ''
+      AND st.country IS NOT NULL
+      AND TRIM(st.country) <> ''
+      AND LOWER(TRIM(st.country)) <> 'online'
+    GROUP BY
+        YEAR(s.order_date),
+        p.category,
+        s.customer_key
+),
+by_type AS (
+    SELECT
+        order_year,
+        category,
+        CASE WHEN order_count = 1 THEN 'New Customer' ELSE 'Returning Customer' END AS customer_type,
+        COUNT(DISTINCT customer_key) AS customers
+    FROM cust_orders
+    GROUP BY
+        order_year,
+        category,
+        CASE WHEN order_count = 1 THEN 'New Customer' ELSE 'Returning Customer' END
+),
+total_type AS (
+    SELECT
+        order_year,
+        category,
+        'Total' AS customer_type,
+        SUM(customers) AS customers
+    FROM by_type
+    GROUP BY order_year, category
+),
+combined AS (
+    SELECT order_year, category, customer_type, customers FROM by_type
+    UNION ALL
+    SELECT order_year, category, customer_type, customers FROM total_type
+),
+years AS (
+    SELECT DISTINCT order_year FROM combined
+),
+year_pairs AS (                      -- chỉ lấy 2 năm liền kề đều có dữ liệu
+    SELECT
+        b.order_year AS base_year,
+        n.order_year AS next_year
+    FROM years AS b
+    JOIN years AS n
+        ON n.order_year = b.order_year + 1
+),
+dims AS (
+    SELECT DISTINCT category, customer_type FROM combined
+),
+pivoted AS (
+    SELECT
+        p.base_year,
+        p.next_year,
+        d.customer_type,
+        d.category,
+        COALESCE(cb.customers, 0) AS cust_base,
+        COALESCE(cn.customers, 0) AS cust_next
+    FROM year_pairs AS p
+    CROSS JOIN dims AS d
+    LEFT JOIN combined AS cb
+        ON cb.order_year = p.base_year
+       AND cb.category = d.category
+       AND cb.customer_type = d.customer_type
+    LEFT JOIN combined AS cn
+        ON cn.order_year = p.next_year
+       AND cn.category = d.category
+       AND cn.customer_type = d.customer_type
+    WHERE cb.category IS NOT NULL
+       OR cn.category IS NOT NULL    -- giữ nhóm có khách ở ít nhất 1 trong 2 năm
+)
+SELECT
+    base_year,
+    next_year,
+    CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)) AS comparison,
+    customer_type,
+    category,
+    cust_base,
+    cust_next,
+    CAST(
+        100.0 * (cust_next - cust_base) / NULLIF(cust_base, 0)
+        AS DECIMAL(6, 2)
+    ) AS cust_change_pct
+FROM pivoted
+ORDER BY
+    base_year,
+    CASE customer_type
+        WHEN 'New Customer' THEN 1
+        WHEN 'Returning Customer' THEN 2
+        ELSE 3
+    END,
+    category;

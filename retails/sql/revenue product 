@@ -1,0 +1,62 @@
+
+WITH yearly_cat AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        p.category,
+        SUM(CAST(s.quantity * p.unit_price_usd AS DECIMAL(18, 2))) AS revenue
+    FROM retails.sales AS s
+    JOIN retails.products AS p
+        ON s.product_key = p.product_key
+    JOIN retails.stores AS st
+        ON s.store_key = st.store_key
+    WHERE s.order_date IS NOT NULL
+      AND p.category IS NOT NULL
+      AND TRIM(p.category) <> ''
+      AND st.country IS NOT NULL
+      AND TRIM(st.country) <> ''
+      AND LOWER(TRIM(st.country)) <> 'online'
+    GROUP BY YEAR(s.order_date), p.category
+),
+years AS (
+    SELECT DISTINCT order_year FROM yearly_cat
+),
+year_pairs AS (                      -- chỉ lấy 2 năm liền kề đều có dữ liệu
+    SELECT
+        b.order_year AS base_year,
+        n.order_year AS next_year
+    FROM years AS b
+    JOIN years AS n
+        ON n.order_year = b.order_year + 1
+),
+categories AS (
+    SELECT DISTINCT category FROM yearly_cat
+),
+cat_rev AS (
+    SELECT
+        p.base_year,
+        p.next_year,
+        c.category,
+        COALESCE(yb.revenue, 0) AS rev_base,
+        COALESCE(yn.revenue, 0) AS rev_next
+    FROM year_pairs AS p
+    CROSS JOIN categories AS c
+    LEFT JOIN yearly_cat AS yb
+        ON yb.order_year = p.base_year AND yb.category = c.category
+    LEFT JOIN yearly_cat AS yn
+        ON yn.order_year = p.next_year AND yn.category = c.category
+    WHERE yb.category IS NOT NULL
+       OR yn.category IS NOT NULL    -- giữ category có doanh thu ở ít nhất 1 trong 2 năm
+)
+SELECT
+    base_year,
+    next_year,
+    CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)) AS comparison,
+    category,
+    rev_base,
+    rev_next,
+    CAST(
+        100.0 * (rev_next - rev_base) / NULLIF(rev_base, 0)
+        AS DECIMAL(6, 2)
+    ) AS revenue_growth_pct
+FROM cat_rev
+ORDER BY base_year, rev_base DESC;

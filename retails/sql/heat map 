@@ -1,0 +1,116 @@
+-- Khách hàng mới (1 đơn/năm) vs quay lại (>1 đơn/năm) theo quốc gia và store segment
+-- cho TẤT CẢ các cặp năm liền kề (base_year -> next_year)
+-- Không hard-code năm. Dashboard chọn năm bằng control/filter trên cột base_year.
+
+WITH store_segmented AS (
+    SELECT
+        st.store_key,
+        st.country,
+        st.square_meters,
+        CASE
+            WHEN st.square_meters >= 1800 THEN 'Flagship'
+            WHEN st.square_meters >= 1300 THEN 'Mall Center'
+            WHEN st.square_meters >= 950  THEN 'Standard'
+            ELSE 'Compact'
+        END AS store_segment
+    FROM retails.stores AS st
+    WHERE st.country IS NOT NULL
+      AND TRIM(st.country) <> ''
+      AND LOWER(TRIM(st.country)) <> 'online'
+      AND st.square_meters IS NOT NULL
+),
+customer_year_orders AS (
+    SELECT
+        YEAR(s.order_date) AS order_year,
+        seg.country,
+        seg.store_segment,
+        s.customer_key,
+        COUNT(DISTINCT s.order_number) AS order_count
+    FROM retails.sales AS s
+    JOIN store_segmented AS seg
+        ON s.store_key = seg.store_key
+    WHERE s.order_date IS NOT NULL
+      AND s.customer_key IS NOT NULL
+    GROUP BY
+        YEAR(s.order_date),
+        seg.country,
+        seg.store_segment,
+        s.customer_key
+),
+yearly_counts AS (
+    SELECT
+        order_year,
+        country,
+        store_segment,
+        COUNT(DISTINCT CASE WHEN order_count = 1 THEN customer_key END) AS new_customers,
+        COUNT(DISTINCT CASE WHEN order_count > 1 THEN customer_key END) AS return_customers
+    FROM customer_year_orders
+    GROUP BY order_year, country, store_segment
+),
+years AS (
+    SELECT DISTINCT order_year FROM yearly_counts
+),
+year_pairs AS (                      -- chỉ lấy 2 năm liền kề đều có dữ liệu
+    SELECT
+        b.order_year AS base_year,
+        n.order_year AS next_year
+    FROM years AS b
+    JOIN years AS n
+        ON n.order_year = b.order_year + 1
+),
+dims AS (
+    SELECT DISTINCT country, store_segment FROM yearly_counts
+),
+aggregated AS (
+    SELECT
+        p.base_year,
+        p.next_year,
+        d.country,
+        d.store_segment,
+        COALESCE(yb.new_customers, 0)    AS new_base,
+        COALESCE(yn.new_customers, 0)    AS new_next,
+        COALESCE(yb.return_customers, 0) AS return_base,
+        COALESCE(yn.return_customers, 0) AS return_next
+    FROM year_pairs AS p
+    CROSS JOIN dims AS d
+    LEFT JOIN yearly_counts AS yb
+        ON yb.order_year = p.base_year
+       AND yb.country = d.country
+       AND yb.store_segment = d.store_segment
+    LEFT JOIN yearly_counts AS yn
+        ON yn.order_year = p.next_year
+       AND yn.country = d.country
+       AND yn.store_segment = d.store_segment
+    WHERE yb.country IS NOT NULL
+       OR yn.country IS NOT NULL     -- giữ nhóm có khách ở ít nhất 1 trong 2 năm
+)
+SELECT
+    base_year,
+    next_year,
+    CAST(base_year AS VARCHAR(4)) + ' to ' + CAST(next_year AS VARCHAR(4)) AS comparison,
+    country,
+    store_segment,
+    new_base,
+    new_next,
+    CAST(
+        100.0 * (new_next - new_base)
+        / NULLIF(new_base, 0)
+        AS DECIMAL(6, 2)
+    ) AS growth_pct_new,
+    return_base,
+    return_next,
+    CAST(
+        100.0 * (return_next - return_base)
+        / NULLIF(return_base, 0)
+        AS DECIMAL(6, 2)
+    ) AS growth_pct_return
+FROM aggregated
+ORDER BY
+    base_year,
+    country,
+    CASE store_segment
+        WHEN 'Compact' THEN 1
+        WHEN 'Flagship' THEN 2
+        WHEN 'Mall Center' THEN 3
+        WHEN 'Standard' THEN 4
+    END;
